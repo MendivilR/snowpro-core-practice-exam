@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SnowPro Core Practice Exam</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#14202e;--mute:#5b6b7d;--line:#d9e2ec;--accent:#0f6cbd;--ok:#16794a;--okbg:#e4f5ec;--bad:#b3261e;--badbg:#fdeceb}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1621;--card:#16212e;--ink:#e6edf5;--mute:#93a4b8;--line:#2a3a4d;--accent:#5bb0ff;--ok:#5fd39b;--okbg:#10301f;--bad:#ff8a80;--badbg:#3a1815}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.15rem;margin:.2em 0 .6em}
+.top{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:.9rem;flex-wrap:wrap}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:8px 0 16px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.fb{border-radius:10px;padding:12px 14px;margin-top:12px}.fb.ok{background:var(--okbg);border:1px solid var(--ok)}.fb.bad{background:var(--badbg);border:1px solid var(--bad)}
+.fb h3{margin:0 0 4px;font-size:1rem}.fb ul{margin:6px 0 0;padding-left:20px}a{color:var(--accent)}
+button.p{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer;margin-top:14px}
+button.s{background:none;color:var(--accent);border:1.5px solid var(--accent);border-radius:10px;padding:10px 18px;font:inherit;cursor:pointer;margin:14px 8px 0 0}
+.tag{display:inline-block;font-size:.78rem;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;margin:8px 0}td,th{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line);font-size:.92rem}
+.big{font-size:2.4rem;font-weight:700}.pass{color:var(--ok)}.fail{color:var(--bad)}
+.note{color:var(--mute);font-size:.85rem}
+input[type=email]{width:100%;font:inherit;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=email]:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled.p{opacity:.45;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:1.4rem}
+.chart{width:100%;height:auto;display:block}.chart text{fill:var(--mute);font-size:10px}
+.scroll{overflow-x:auto}details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer}
+.who{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9rem;color:var(--mute);margin-bottom:8px}
+.ok-t{color:var(--ok)}.bad-t{color:var(--bad)}
+</style></head><body><main id="app"></main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const DATA=JSON.parse(document.getElementById('data').textContent);
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}};
+const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const normEmail=e=>String(e||'').trim().toLowerCase();
+const pathKey=e=>e.replace(/[^A-Za-z0-9_.~:@+-]/g,'_');
+const Store={db:null,
+  async init(){try{if(window.claude&&claude.use){const d=await Promise.race([claude.use('db'),new Promise(r=>setTimeout(()=>r(null),3000))]);if(d)this.db=d}}catch(e){}},
+  get shared(){return !!this.db},
+  localList(email){try{return JSON.parse(ls.get('snowpro-attempts:'+email)||'[]')}catch(e){return[]}},
+  async save(email,att){
+    if(this.db){try{await this.db.collection('users/'+pathKey(email)+'/attempts').doc(att.id).set(att);return'shared'}catch(e){}}
+    const l=this.localList(email);l.push(att);return ls.set('snowpro-attempts:'+email,JSON.stringify(l))?'local':'failed';
+  },
+  async list(email){
+    let out=this.localList(email).map(a=>({...a,where:'device'}));
+    if(this.db){try{const s=await this.db.collection('users/'+pathKey(email)+'/attempts').orderBy('ts','asc').get();out=out.concat(s.docs.map(d=>({...d.data(),where:'shared'})))}catch(e){}}
+    const seen=new Set();return out.filter(a=>!seen.has(a.id)&&seen.add(a.id)).sort((a,b)=>a.ts-b.ts);
+  }};
+let EMAIL=normEmail(ls.get('snowpro-email'));
+let S;
+function start(mode){
+  let qs=DATA.questions;
+  if(mode==='quick')qs=shuffle(qs).slice(0,20);else qs=shuffle(qs);
+  S={qs:qs.map(q=>({...q,opts:shuffle([q.correct,...q.wrong])})),i:0,ans:[],t0:Date.now(),limit:mode==='quick'?null:115*60,locked:false};
+  render();
+}
+function home(){
+  const ok=EMAIL_RE.test(EMAIL);
+  app.innerHTML=`<div class="card"><h1>SnowPro Core practice exam</h1>
+  <p>Simulated COF-C03 exam: 100 original practice questions, 4 options each, one correct answer. After every answer you see right away if it was correct; wrong answers show the Snowflake documentation to read.</p>
+  <label for="em"><b>Your email</b> <span class="note">(each attempt is saved under it so you can track progress)</span></label>
+  <input id="em" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(EMAIL)}" oninput="setEmail(this.value)">
+  <p class="note" id="where">${Store.shared?'Attempts are saved to this page\'s shared store and kept across devices.':'Attempts are saved in this browser only. They stay on this device and can be lost if you clear site data.'} The email is used only as a label for your results and is never sent anywhere else.</p>
+  <table><tr><th>Domain</th><th>Questions</th></tr>${Object.entries(DATA.domains).map(([k,v])=>`<tr><td>${k}. ${esc(v)}</td><td>${DATA.questions.filter(q=>q.domain==k).length}</td></tr>`).join('')}</table>
+  <button class="p" id="b1" ${ok?'':'disabled'} onclick="start('full')">Start full exam (100 questions, 115 min)</button>
+  <button class="s" id="b2" ${ok?'':'disabled'} onclick="start('quick')">Quick 20-question quiz</button>
+  <button class="s" id="b3" ${ok?'':'disabled'} onclick="progress()">My progress</button>
+  <p class="note">Practice questions written from the public Snowflake docs. They are not official exam questions, and the score is only a rough guide.</p></div>`;
+}
+function setEmail(v){
+  EMAIL=normEmail(v);if(EMAIL_RE.test(EMAIL))ls.set('snowpro-email',EMAIL);
+  ['b1','b2','b3'].forEach(i=>{const b=document.getElementById(i);if(b)b.disabled=!EMAIL_RE.test(EMAIL)});
+}
+const pctOf=a=>Math.round(a.correct/a.n*100);
+const fmtDate=ts=>new Date(ts).toLocaleString([], {dateStyle:'medium',timeStyle:'short'});
+function chart(atts){
+  if(atts.length<2)return'<p class="note">Take at least two attempts to see a trend.</p>';
+  const W=640,H=200,L=34,R=10,T=10,B=24,n=atts.length;
+  const x=i=>L+(W-L-R)*(n===1?0:i/(n-1)),y=p=>T+(H-T-B)*(1-p/100);
+  const pts=atts.map((a,i)=>`${x(i).toFixed(1)},${y(pctOf(a)).toFixed(1)}`).join(' ');
+  return`<div class="scroll"><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Score trend by attempt">
+  ${[0,25,50,75,100].map(p=>`<line x1="${L}" x2="${W-R}" y1="${y(p)}" y2="${y(p)}" stroke="var(--line)" fill="none"/><text x="${L-6}" y="${y(p)+3}" text-anchor="end">${p}%</text>`).join('')}
+  <line x1="${L}" x2="${W-R}" y1="${y(75)}" y2="${y(75)}" stroke="var(--ok)" stroke-dasharray="4 3" fill="none"/>
+  <polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+  ${atts.map((a,i)=>`<circle cx="${x(i)}" cy="${y(pctOf(a))}" r="3.5" fill="var(--accent)"/>`).join('')}
+  <text x="${L}" y="${H-6}">attempt 1</text><text x="${W-R}" y="${H-6}" text-anchor="end">attempt ${n}</text></svg></div><p class="note">Dashed line: 75%, roughly the pass mark.</p>`;
+}
+async function progress(){
+  app.innerHTML='<div class="card">Loading your attempts…</div>';
+  const atts=await Store.list(EMAIL);
+  const back=`<button class="s" onclick="home()">Back</button>`;
+  if(!atts.length){app.innerHTML=`<div class="card"><h1>My progress</h1><p>No saved attempts for ${esc(EMAIL)} yet. Finish a test and it will show up here.</p>${back}</div>`;return}
+  const pcts=atts.map(pctOf),best=Math.max(...pcts),avg=Math.round(pcts.reduce((a,b)=>a+b,0)/pcts.length),last=pcts[pcts.length-1];
+  const trend=pcts.length>1?last-pcts[pcts.length-2]:0;
+  const dom=Object.entries(DATA.domains).map(([k,v])=>{const rows=atts.filter(a=>a.domains&&a.domains[k]);const c=rows.reduce((s,a)=>s+a.domains[k].c,0),t=rows.reduce((s,a)=>s+a.domains[k].t,0);const l=rows.length?rows[rows.length-1].domains[k]:null;return{k,v,all:t?Math.round(c/t*100):null,last:l?Math.round(l.c/l.t*100):null}});
+  const miss={};atts.forEach(a=>(a.missed||[]).forEach(id=>miss[id]=(miss[id]||0)+1));
+  const byId=Object.fromEntries(DATA.questions.map(q=>[q.id,q]));
+  const top=Object.entries(miss).sort((a,b)=>b[1]-a[1]).slice(0,8).filter(([id])=>byId[id]);
+  app.innerHTML=`<div class="card"><div class="who"><span>${esc(EMAIL)}</span><span>${Store.shared?'Shared store':'This device only'}</span></div><h1>My progress</h1>
+  <div class="stats"><div class="stat"><b>${atts.length}</b>attempts</div><div class="stat"><b>${last}%</b>latest ${pcts.length>1?`(${trend>=0?'+':''}${trend})`:''}</div><div class="stat"><b>${best}%</b>best</div><div class="stat"><b>${avg}%</b>average</div></div>
+  ${chart(atts)}
+  <h2 style="margin-top:16px">By domain</h2><table><tr><th>Domain</th><th>Latest</th><th>All attempts</th></tr>${dom.map(d=>`<tr><td>${d.k}. ${esc(d.v)}</td><td>${d.last==null?'-':d.last+'%'}</td><td>${d.all==null?'-':d.all+'%'}</td></tr>`).join('')}</table>
+  ${back}<button class="s" onclick="exportData()">Export JSON</button></div>
+  <div class="card"><h2>Most missed questions</h2>${top.length?top.map(([id,c])=>{const q=byId[id];return`<p><b>${esc(q.question)}</b> <span class="note">missed ${c}x</span><br>${q.docs.map(d=>`<a href="${d.url}" target="_blank" rel="noopener">${esc(d.title)}</a>`).join(' · ')}</p>`}).join(''):'<p>No misses recorded.</p>'}</div>
+  <div class="card"><h2>Attempt history</h2>${atts.slice().reverse().map(a=>`<details><summary>${esc(fmtDate(a.ts))} · ${a.mode==='quick'?'Quick':'Full'} · <b class="${pctOf(a)>=75?'ok-t':'bad-t'}">${a.correct}/${a.n} (${pctOf(a)}%)</b>${a.where==='device'?' · this device':''}</summary>
+   <p class="note">${Math.round((a.durationSec||0)/60)} min · ${(a.missed||[]).length} missed</p>${(a.missed||[]).filter(id=>byId[id]).map(id=>`<p>${esc(byId[id].question)}<br><span class="note">Answer: ${esc(byId[id].correct)}</span></p>`).join('')}</details>`).join('')}</div>`;
+  window._atts=atts;scrollTo(0,0);
+}
+function exportData(){
+  try{const b=new Blob([JSON.stringify({email:EMAIL,attempts:window._atts},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='snowpro-progress.json';a.click()}catch(e){}
+}
+function timeLeft(){if(!S.limit)return'';const r=Math.max(0,S.limit-(Date.now()-S.t0)/1000);return`${Math.floor(r/60)}:${String(Math.floor(r%60)).padStart(2,'0')} left`}
+function render(){
+  if(S.i>=S.qs.length)return summary();
+  const q=S.qs[S.i],a=S.ans[S.i];
+  const score=S.ans.filter(x=>x&&x.ok).length;
+  app.innerHTML=`<div class="card"><div class="top"><span>Question ${S.i+1} of ${S.qs.length}</span><span>Correct so far: ${score}</span><span id="tm">${timeLeft()}</span></div>
+  <div class="bar"><i style="width:${S.i/S.qs.length*100}%"></i></div>
+  <span class="tag">${esc(q.domainName)}</span><h2 style="margin-top:10px">${esc(q.question)}</h2>
+  ${q.opts.map((o,k)=>`<button class="opt" data-k="${k}" ${a?'disabled':''} onclick="pick(${k})">${'ABCD'[k]}. ${esc(o)}</button>`).join('')}
+  <div id="fb"></div></div>`;
+  if(a)reveal();
+}
+function pick(k){
+  const q=S.qs[S.i];if(S.ans[S.i])return;
+  S.ans[S.i]={k,ok:q.opts[k]===q.correct};reveal(true);
+}
+function reveal(){
+  const q=S.qs[S.i],a=S.ans[S.i];
+  document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.correct)b.classList.add('ok');else if(k===a.k)b.classList.add('bad')});
+  const links=q.docs.map(d=>`<li><a href="${d.url}" target="_blank" rel="noopener">${esc(d.title)}</a></li>`).join('');
+  const last=S.i===S.qs.length-1;
+  document.getElementById('fb').innerHTML=a.ok
+   ?`<div class="fb ok"><h3>Correct</h3>${esc(q.explanation)}</div>`
+   :`<div class="fb bad"><h3>Not correct. The right answer is ${'ABCD'[q.opts.indexOf(q.correct)]}: ${esc(q.correct)}</h3>${esc(q.explanation)}<br><b>Read in the Snowflake docs:</b><ul>${links}</ul></div>`;
+  document.getElementById('fb').insertAdjacentHTML('beforeend',`<button class="p" onclick="S.i++;render();scrollTo(0,0)">${last?'See results':'Next question'}</button>`);
+}
+async function summary(){
+  const n=S.qs.length,ok=S.ans.filter(x=>x&&x.ok).length,pct=Math.round(ok/n*100);
+  const scaled=Math.round(ok/n*1000);
+  const doms=Object.entries(DATA.domains).map(([k,v])=>{const idx=S.qs.map((q,i)=>q.domain==k?i:-1).filter(i=>i>=0);const c=idx.filter(i=>S.ans[i]&&S.ans[i].ok).length;return{k,v,c,t:idx.length}}).filter(d=>d.t);
+  const wrong=S.qs.map((q,i)=>({q,i})).filter(x=>!(S.ans[x.i]&&S.ans[x.i].ok));
+  app.innerHTML=`<div class="card"><h1>Results</h1><div class="big ${scaled>=750?'pass':'fail'}">${ok} / ${n} (${pct}%)</div>
+  <p>Rough scaled estimate: ${scaled} / 1000. The real pass mark is 750, but the real exam scales scores differently, so treat this as a guide.</p>
+  <table><tr><th>Domain</th><th>Score</th></tr>${doms.map(d=>`<tr><td>${d.k}. ${esc(d.v)}</td><td>${d.c}/${d.t} (${Math.round(d.c/d.t*100)}%)</td></tr>`).join('')}</table>
+  <button class="p" onclick="start('full')">Retake full exam</button><button class="s" onclick="progress()">My progress</button><button class="s" onclick="start('quick')">Quick quiz</button><button class="s" onclick="home()">Home</button></div>
+  <div class="card"><h2>Review: ${wrong.length} to study</h2>${wrong.length?wrong.map(({q,i})=>`<p><b>${esc(q.question)}</b><br>Answer: ${esc(q.correct)}<br><span class="note">${esc(q.explanation)}</span><br>${q.docs.map(d=>`<a href="${d.url}" target="_blank" rel="noopener">${esc(d.title)}</a>`).join(' · ')}</p>`).join(''):'<p>Everything correct. Nice work.</p>'}</div>`;
+  scrollTo(0,0);
+  if(!S.saved){S.saved=true;
+    const att={id:Date.now()+'-'+Math.random().toString(36).slice(2,7),ts:Date.now(),email:EMAIL,mode:S.limit?'full':'quick',n,correct:ok,durationSec:Math.round((Date.now()-S.t0)/1000),domains:Object.fromEntries(doms.map(d=>[d.k,{c:d.c,t:d.t}])),missed:wrong.map(x=>x.q.id)};
+    const r=await Store.save(EMAIL,att);
+    const msg={shared:'Attempt saved to the shared store.',local:'Attempt saved in this browser only (not shared across devices).',failed:'Could not save this attempt. Export is not available; note your score.'}[r];
+    const c=document.querySelector('.card');if(c)c.insertAdjacentHTML('beforeend',`<p class="note">${msg} <a href="#" onclick="progress();return false">View my progress</a></p>`);
+  }
+}
+setInterval(()=>{const t=document.getElementById('tm');if(t&&S&&S.limit){t.textContent=timeLeft();if(Date.now()-S.t0>S.limit*1000){S.i=S.qs.length;summary()}}},1000);
+Store.init().then(home);home();
+</script></body></html>
