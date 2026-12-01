@@ -2108,7 +2108,7 @@ async function progress(){
   <div class="stats"><div class="stat"><b>${atts.length}</b>attempts</div><div class="stat"><b>${last}%</b>latest ${pcts.length>1?`(${trend>=0?'+':''}${trend})`:''}</div><div class="stat"><b>${best}%</b>best</div><div class="stat"><b>${avg}%</b>average</div></div>
   ${chart(atts)}
   <h2 style="margin-top:16px">By domain</h2><table><tr><th>Domain</th><th>Latest</th><th>All attempts</th></tr>${dom.map(d=>`<tr><td>${d.k}. ${esc(d.v)}</td><td>${d.last==null?'-':d.last+'%'}</td><td>${d.all==null?'-':d.all+'%'}</td></tr>`).join('')}</table>
-  ${back}<button class="s" onclick="exportData()">Export JSON</button></div>
+  ${back}${Store.shared?'':'<button class="s" onclick="exportData()">Export JSON</button>'}</div>
   <div class="card"><h2>Most missed questions</h2>${top.length?top.map(([id,c])=>{const q=byId[id];return`<p><b>${esc(q.question)}</b> <span class="note">missed ${c}x</span><br>${q.docs.map(d=>`<a href="${d.url}" target="_blank" rel="noopener">${esc(d.title)}</a>`).join(' · ')}</p>`}).join(''):'<p>No misses recorded.</p>'}</div>
   <div class="card"><h2>Attempt history</h2>${atts.slice().reverse().map(a=>`<details><summary>${esc(fmtDate(a.ts))} · ${a.mode==='quick'?'Quick':'Full'} · <b class="${pctOf(a)>=75?'ok-t':'bad-t'}">${a.correct}/${a.n} (${pctOf(a)}%)</b>${a.where==='device'?' · this device':''}</summary>
    <p class="note">${Math.round((a.durationSec||0)/60)} min · ${(a.missed||[]).length} missed</p>${(a.missed||[]).filter(id=>byId[id]).map(id=>`<p>${esc(byId[id].question)}<br><span class="note">Answer: ${esc(byId[id].correct)}</span></p>`).join('')}</details>`).join('')}</div>`;
