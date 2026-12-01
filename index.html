@@ -1,0 +1,2085 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SnowPro Core Practice Exam</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#14202e;--mute:#5b6b7d;--line:#d9e2ec;--accent:#0f6cbd;--ok:#16794a;--okbg:#e4f5ec;--bad:#b3261e;--badbg:#fdeceb}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1621;--card:#16212e;--ink:#e6edf5;--mute:#93a4b8;--line:#2a3a4d;--accent:#5bb0ff;--ok:#5fd39b;--okbg:#10301f;--bad:#ff8a80;--badbg:#3a1815}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.15rem;margin:.2em 0 .6em}
+.top{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:.9rem;flex-wrap:wrap}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:8px 0 16px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.fb{border-radius:10px;padding:12px 14px;margin-top:12px}.fb.ok{background:var(--okbg);border:1px solid var(--ok)}.fb.bad{background:var(--badbg);border:1px solid var(--bad)}
+.fb h3{margin:0 0 4px;font-size:1rem}.fb ul{margin:6px 0 0;padding-left:20px}a{color:var(--accent)}
+button.p{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer;margin-top:14px}
+button.s{background:none;color:var(--accent);border:1.5px solid var(--accent);border-radius:10px;padding:10px 18px;font:inherit;cursor:pointer;margin:14px 8px 0 0}
+.tag{display:inline-block;font-size:.78rem;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;margin:8px 0}td,th{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line);font-size:.92rem}
+.big{font-size:2.4rem;font-weight:700}.pass{color:var(--ok)}.fail{color:var(--bad)}
+.note{color:var(--mute);font-size:.85rem}
+</style></head><body><main id="app"></main>
+<script id="data" type="application/json">{
+ "exam": "SnowPro Core COF-C03 practice",
+ "domains": {
+  "1": "Snowflake AI Data Cloud Features & Architecture",
+  "2": "Account Management & Data Governance",
+  "3": "Data Loading, Unloading & Connectivity",
+  "4": "Performance Optimization, Querying & Transformation",
+  "5": "Data Collaboration"
+ },
+ "questions": [
+  {
+   "domain": 1,
+   "question": "Which three layers make up Snowflake's architecture?",
+   "correct": "Database storage, query processing (virtual warehouses) and cloud services",
+   "wrong": [
+    "Ingestion, transformation and serving",
+    "Storage, networking and application",
+    "Metadata, compute and edge caching"
+   ],
+   "explanation": "Storage, compute and cloud services are separate, independently scalable layers.",
+   "docs": [
+    {
+     "title": "Key concepts and architecture",
+     "url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts"
+    }
+   ],
+   "id": 1,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "Which layer handles authentication, metadata management, query optimization and access control?",
+   "correct": "Cloud services layer",
+   "wrong": [
+    "Database storage layer",
+    "Virtual warehouse layer",
+    "Client driver layer"
+   ],
+   "explanation": "The cloud services layer coordinates the whole system, including authentication, metadata, optimization and access control.",
+   "docs": [
+    {
+     "title": "Key concepts and architecture",
+     "url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts"
+    }
+   ],
+   "id": 2,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "Snowflake's architecture is best described as a hybrid of which two designs?",
+   "correct": "Shared-disk and shared-nothing",
+   "wrong": [
+    "Shared-memory and shared-disk",
+    "Shared-nothing and peer-to-peer",
+    "Client-server and mainframe"
+   ],
+   "explanation": "Central storage is accessible to all compute nodes (shared-disk), while queries run on MPP clusters where each node holds part of the data locally (shared-nothing).",
+   "docs": [
+    {
+     "title": "Key concepts and architecture",
+     "url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts"
+    }
+   ],
+   "id": 3,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "What is the minimum Snowflake edition that supports multi-cluster warehouses?",
+   "correct": "Enterprise",
+   "wrong": [
+    "Standard",
+    "Business Critical",
+    "Virtual Private Snowflake only"
+   ],
+   "explanation": "Multi-cluster warehouses are available from Enterprise edition upward.",
+   "docs": [
+    {
+     "title": "Snowflake editions",
+     "url": "https://docs.snowflake.com/en/user-guide/intro-editions"
+    },
+    {
+     "title": "Multi-cluster warehouses",
+     "url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster"
+    }
+   ],
+   "id": 4,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "Which edition is the minimum for Tri-Secret Secure and private connectivity to the Snowflake service?",
+   "correct": "Business Critical",
+   "wrong": [
+    "Standard",
+    "Enterprise",
+    "Any edition with a Time Travel extension"
+   ],
+   "explanation": "Business Critical adds enhanced security features such as Tri-Secret Secure and private connectivity, plus compliance support (HIPAA, PCI).",
+   "docs": [
+    {
+     "title": "Snowflake editions",
+     "url": "https://docs.snowflake.com/en/user-guide/intro-editions"
+    }
+   ],
+   "id": 5,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "Which edition is the lowest that allows Time Travel retention of up to 90 days?",
+   "correct": "Enterprise",
+   "wrong": [
+    "Standard",
+    "Any edition if you pay extra",
+    "Only Virtual Private Snowflake"
+   ],
+   "explanation": "Standard supports up to 1 day of Time Travel; Enterprise and above support up to 90 days.",
+   "docs": [
+    {
+     "title": "Snowflake editions",
+     "url": "https://docs.snowflake.com/en/user-guide/intro-editions"
+    },
+    {
+     "title": "Time Travel",
+     "url": "https://docs.snowflake.com/en/user-guide/data-time-travel"
+    }
+   ],
+   "id": 6,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "What happens to credit consumption per hour each time you increase a warehouse size by one step (for example Small to Medium)?",
+   "correct": "It doubles",
+   "wrong": [
+    "It increases by 10%",
+    "It stays the same",
+    "It increases by a fixed 2 credits"
+   ],
+   "explanation": "Credits per hour double with each size increase (X-Small = 1, Small = 2, Medium = 4, and so on).",
+   "docs": [
+    {
+     "title": "Virtual warehouses overview",
+     "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview"
+    },
+    {
+     "title": "Understanding compute cost",
+     "url": "https://docs.snowflake.com/en/user-guide/cost-understanding-compute"
+    }
+   ],
+   "id": 7,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "How many credits per hour does a running X-Small warehouse consume?",
+   "correct": "1",
+   "wrong": [
+    "0.5",
+    "2",
+    "4"
+   ],
+   "explanation": "X-Small is the smallest standard size and uses 1 credit per hour while running.",
+   "docs": [
+    {
+     "title": "Virtual warehouses overview",
+     "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview"
+    }
+   ],
+   "id": 8,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "Many users run queries at the same time and queries are queuing. What is the best fix?",
+   "correct": "Use a multi-cluster warehouse to scale out",
+   "wrong": [
+    "Always scale up to a bigger warehouse size",
+    "Increase Time Travel retention",
+    "Add a clustering key to every table"
+   ],
+   "explanation": "Multi-cluster warehouses add clusters to handle concurrency; a bigger size helps individual complex queries, not concurrency.",
+   "docs": [
+    {
+     "title": "Multi-cluster warehouses",
+     "url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster"
+    }
+   ],
+   "id": 9,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "In a multi-cluster warehouse, what does Auto-scale mode do?",
+   "correct": "Starts and stops clusters between the minimum and maximum based on load",
+   "wrong": [
+    "Runs all clusters at all times",
+    "Resizes the warehouse to a larger size when it is busy",
+    "Suspends the warehouse after every query"
+   ],
+   "explanation": "Maximized mode runs the maximum number of clusters; Auto-scale starts or shuts down clusters as needed.",
+   "docs": [
+    {
+     "title": "Multi-cluster warehouses",
+     "url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster"
+    }
+   ],
+   "id": 10,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "What is the purpose of the AUTO_SUSPEND property of a virtual warehouse?",
+   "correct": "Suspends the warehouse after a set period of inactivity so it stops consuming credits",
+   "wrong": [
+    "Deletes the warehouse after a set number of queries",
+    "Moves the warehouse to another region",
+    "Stops cloud services from billing"
+   ],
+   "explanation": "A suspended warehouse does not consume credits; AUTO_RESUME restarts it when a query arrives.",
+   "docs": [
+    {
+     "title": "Virtual warehouses overview",
+     "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview"
+    }
+   ],
+   "id": 11,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "Which describes Snowflake micro-partitions?",
+   "correct": "Immutable, columnar storage units of roughly 50-500 MB of uncompressed data",
+   "wrong": [
+    "Mutable row-based blocks of exactly 16 MB",
+    "User-defined partitions created with PARTITION BY",
+    "Files stored only in external stages"
+   ],
+   "explanation": "Snowflake automatically divides tables into micro-partitions; they are immutable and stored in columnar form.",
+   "docs": [
+    {
+     "title": "Micro-partitions and clustering",
+     "url": "https://docs.snowflake.com/en/user-guide/tables-micro-partitions"
+    }
+   ],
+   "id": 12,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "Which statement about temporary tables is true?",
+   "correct": "They exist only for the session and have no Fail-safe period",
+   "wrong": [
+    "They are visible to all sessions until dropped",
+    "They have 7 days of Fail-safe",
+    "They can only be created on Business Critical edition"
+   ],
+   "explanation": "Temporary tables persist only for the session in which they were created and are not protected by Fail-safe.",
+   "docs": [
+    {
+     "title": "Temporary and transient tables",
+     "url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient"
+    }
+   ],
+   "id": 13,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "What distinguishes a transient table from a permanent table?",
+   "correct": "Transient tables have no Fail-safe and Time Travel of at most 1 day",
+   "wrong": [
+    "Transient tables disappear at the end of the session",
+    "Transient tables cannot be queried by other users",
+    "Transient tables are stored outside Snowflake"
+   ],
+   "explanation": "Transient tables persist until dropped but skip Fail-safe, reducing storage cost.",
+   "docs": [
+    {
+     "title": "Temporary and transient tables",
+     "url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient"
+    }
+   ],
+   "id": 14,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "Which is true of external tables?",
+   "correct": "Data stays in an external stage (cloud storage) and the table is read-only",
+   "wrong": [
+    "Data is copied into Snowflake storage and can be updated",
+    "They support Time Travel and Fail-safe",
+    "They can only hold structured CSV data"
+   ],
+   "explanation": "External tables expose files in an external stage as a read-only table; metadata is stored in Snowflake.",
+   "docs": [
+    {
+     "title": "External tables",
+     "url": "https://docs.snowflake.com/en/user-guide/tables-external-intro"
+    }
+   ],
+   "id": 15,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "What is the main characteristic of a secure view?",
+   "correct": "Its definition is hidden from users who do not own it, and it avoids some optimizer-based data exposure",
+   "wrong": [
+    "It is always materialized",
+    "It encrypts the underlying data with a separate key",
+    "It can only be queried by ACCOUNTADMIN"
+   ],
+   "explanation": "Secure views protect the view definition and data exposure; they are required for sharing views.",
+   "docs": [
+    {
+     "title": "Materialized views",
+     "url": "https://docs.snowflake.com/en/user-guide/views-materialized"
+    }
+   ],
+   "id": 16,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "Which statement about materialized views is correct?",
+   "correct": "Snowflake keeps them up to date automatically using background serverless maintenance",
+   "wrong": [
+    "They must be refreshed manually with a task",
+    "They never consume credits",
+    "They are available on Standard edition"
+   ],
+   "explanation": "Materialized views store precomputed results and are maintained by Snowflake at a serverless compute cost; they require Enterprise edition or higher.",
+   "docs": [
+    {
+     "title": "Materialized views",
+     "url": "https://docs.snowflake.com/en/user-guide/views-materialized"
+    },
+    {
+     "title": "Snowflake editions",
+     "url": "https://docs.snowflake.com/en/user-guide/intro-editions"
+    }
+   ],
+   "id": 17,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "Which Snowflake interface is the web-based UI for running queries and managing objects?",
+   "correct": "Snowsight",
+   "wrong": [
+    "SnowSQL",
+    "Snowpark",
+    "SnowCD"
+   ],
+   "explanation": "Snowsight is the web interface; SnowSQL is a command-line client.",
+   "docs": [
+    {
+     "title": "Snowsight",
+     "url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-gs"
+    }
+   ],
+   "id": 18,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "What is SnowSQL?",
+   "correct": "A command-line client for connecting to Snowflake and running SQL and DDL",
+   "wrong": [
+    "A browser-based worksheet editor",
+    "A library for building DataFrames",
+    "A serverless ingestion service"
+   ],
+   "explanation": "SnowSQL is the CLI client.",
+   "docs": [
+    {
+     "title": "SnowSQL",
+     "url": "https://docs.snowflake.com/en/user-guide/snowsql"
+    }
+   ],
+   "id": 19,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "What is Snowpark?",
+   "correct": "A set of libraries and runtimes for processing data in Snowflake using languages like Python, Java and Scala",
+   "wrong": [
+    "A service that loads files continuously",
+    "A cloud storage format",
+    "A tool for managing network policies"
+   ],
+   "explanation": "Snowpark offers a DataFrame-style API whose operations are pushed down to run in Snowflake compute.",
+   "docs": [
+    {
+     "title": "Snowpark",
+     "url": "https://docs.snowflake.com/en/developer-guide/snowpark/index"
+    }
+   ],
+   "id": 20,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "How do Snowflake Native Apps work?",
+   "correct": "Providers package apps and share them via listings; the app runs inside the consumer's account",
+   "wrong": [
+    "Apps run only in the provider's account and send results out",
+    "They are installed on the consumer's laptop",
+    "They require a reader account"
+   ],
+   "explanation": "Native Apps let providers distribute data and logic that run in the consumer account.",
+   "docs": [
+    {
+     "title": "Native Apps",
+     "url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about"
+    }
+   ],
+   "id": 21,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "What do Snowflake Cortex AI functions such as AI_COMPLETE allow you to do?",
+   "correct": "Call LLM-powered capabilities directly from SQL",
+   "wrong": [
+    "Automatically resize warehouses",
+    "Replicate databases across clouds",
+    "Encrypt data with customer keys"
+   ],
+   "explanation": "Cortex AI functions expose generative AI and ML capabilities as SQL functions running in Snowflake.",
+   "docs": [
+    {
+     "title": "Cortex AI functions",
+     "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql"
+    }
+   ],
+   "id": 22,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "Which role is used to create and manage multiple accounts in a Snowflake organization?",
+   "correct": "ORGADMIN",
+   "wrong": [
+    "SYSADMIN",
+    "SECURITYADMIN",
+    "USERADMIN"
+   ],
+   "explanation": "ORGADMIN manages the organization, including creating accounts and viewing organization-level usage.",
+   "docs": [
+    {
+     "title": "Organizations",
+     "url": "https://docs.snowflake.com/en/user-guide/organizations"
+    }
+   ],
+   "id": 23,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "Where does a Snowflake account reside?",
+   "correct": "In a single region of a single cloud platform",
+   "wrong": [
+    "In all regions of one cloud simultaneously",
+    "In multiple clouds at once",
+    "In the region of the user's browser"
+   ],
+   "explanation": "Each account is hosted on one cloud platform (AWS, Azure or GCP) in one region.",
+   "docs": [
+    {
+     "title": "Supported regions",
+     "url": "https://docs.snowflake.com/en/user-guide/intro-regions"
+    },
+    {
+     "title": "Supported cloud platforms",
+     "url": "https://docs.snowflake.com/en/user-guide/intro-cloud-platforms"
+    }
+   ],
+   "id": 24,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "What is the preferred format of a Snowflake account identifier?",
+   "correct": "organization_name-account_name",
+   "wrong": [
+    "account_name.region.cloud only",
+    "ORGADMIN-username",
+    "warehouse_name.account_name"
+   ],
+   "explanation": "The preferred identifier combines organization name and account name.",
+   "docs": [
+    {
+     "title": "Account identifiers",
+     "url": "https://docs.snowflake.com/en/user-guide/admin-account-identifier"
+    }
+   ],
+   "id": 25,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "Which cloud platforms can host Snowflake accounts?",
+   "correct": "AWS, Microsoft Azure and Google Cloud Platform",
+   "wrong": [
+    "AWS only",
+    "AWS and Oracle Cloud only",
+    "On-premises data centers only"
+   ],
+   "explanation": "Snowflake runs on the three major public clouds.",
+   "docs": [
+    {
+     "title": "Supported cloud platforms",
+     "url": "https://docs.snowflake.com/en/user-guide/intro-cloud-platforms"
+    }
+   ],
+   "id": 26,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "How are compute and storage billed in Snowflake?",
+   "correct": "Compute in credits; storage per terabyte per month",
+   "wrong": [
+    "Both in credits per query",
+    "Compute per terabyte; storage in credits",
+    "A flat annual fee per user"
+   ],
+   "explanation": "Virtual warehouse and serverless compute consume credits, while storage is charged per TB of average monthly data.",
+   "docs": [
+    {
+     "title": "Understanding overall cost",
+     "url": "https://docs.snowflake.com/en/user-guide/cost-understanding-overall"
+    },
+    {
+     "title": "Understanding compute cost",
+     "url": "https://docs.snowflake.com/en/user-guide/cost-understanding-compute"
+    }
+   ],
+   "id": 27,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "What can a resource monitor do?",
+   "correct": "Notify and/or suspend warehouses when a credit quota is reached",
+   "wrong": [
+    "Rewrite slow queries",
+    "Increase warehouse size automatically",
+    "Delete unused tables"
+   ],
+   "explanation": "Resource monitors track credit usage and trigger actions such as notify, suspend, or suspend immediately.",
+   "docs": [
+    {
+     "title": "Resource monitors",
+     "url": "https://docs.snowflake.com/en/user-guide/resource-monitors"
+    }
+   ],
+   "id": 28,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "What is the purpose of Snowflake budgets?",
+   "correct": "Set a monthly spending limit and get notifications for an account or a group of objects",
+   "wrong": [
+    "Allocate micro-partitions to tables",
+    "Control warehouse auto-suspend",
+    "Limit the number of users per role"
+   ],
+   "explanation": "Budgets monitor credit usage against a monthly limit and send alerts.",
+   "docs": [
+    {
+     "title": "Budgets",
+     "url": "https://docs.snowflake.com/en/user-guide/budgets"
+    }
+   ],
+   "id": 29,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "What are Apache Iceberg tables in Snowflake?",
+   "correct": "Tables that use the open Iceberg format with data stored in cloud storage",
+   "wrong": [
+    "Tables that always require Fail-safe",
+    "Temporary tables for sessions",
+    "Virtual tables created from views"
+   ],
+   "explanation": "Iceberg tables follow the open Apache Iceberg spec and can be Snowflake- or externally-managed.",
+   "docs": [
+    {
+     "title": "Apache Iceberg tables",
+     "url": "https://docs.snowflake.com/en/user-guide/tables-iceberg"
+    }
+   ],
+   "id": 30,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 1,
+   "question": "Cloud services usage is billed only when it exceeds what threshold?",
+   "correct": "10% of the daily warehouse credit usage",
+   "wrong": [
+    "50% of storage cost",
+    "1% of monthly usage",
+    "It is always billed in full"
+   ],
+   "explanation": "Cloud services consumption up to 10% of daily virtual warehouse usage is free.",
+   "docs": [
+    {
+     "title": "Understanding compute cost",
+     "url": "https://docs.snowflake.com/en/user-guide/cost-understanding-compute"
+    }
+   ],
+   "id": 31,
+   "domainName": "Snowflake AI Data Cloud Features & Architecture"
+  },
+  {
+   "domain": 2,
+   "question": "Which access control models does Snowflake combine?",
+   "correct": "Discretionary access control (DAC) and role-based access control (RBAC)",
+   "wrong": [
+    "Mandatory access control only",
+    "Attribute-based access control only",
+    "Identity-based network ACLs"
+   ],
+   "explanation": "Objects have an owner who can grant access (DAC), and privileges are granted to roles assigned to users (RBAC).",
+   "docs": [
+    {
+     "title": "Access control overview",
+     "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview"
+    }
+   ],
+   "id": 32,
+   "domainName": "Account Management & Data Governance"
+  },
+  {
+   "domain": 2,
+   "question": "To whom are privileges on securable objects granted in Snowflake's RBAC model?",
+   "correct": "Roles, which are then granted to users",
+   "wrong": [
+    "Users directly",
+    "Warehouses",
+    "Network policies"
+   ],
+   "explanation": "Privileges are assigned to roles, and roles are assigned to users or other roles.",
+   "docs": [
+    {
+     "title": "Access control overview",
+     "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview"
+    }
+   ],
+   "id": 33,
+   "domainName": "Account Management & Data Governance"
+  },
+  {
+   "domain": 2,
+   "question": "Which system role is designed to create and manage users and roles?",
+   "correct": "USERADMIN",
+   "wrong": [
+    "SYSADMIN",
+    "ORGADMIN",
+    "PUBLIC"
+   ],
+   "explanation": "USERADMIN has CREATE USER and CREATE ROLE privileges.",
+   "docs": [
+    {
+     "title": "Access control overview",
+     "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview"
+    }
+   ],
+   "id": 34,
+   "domainName": "Account Management & Data Governance"
+  },
+  {
+   "domain": 2,
+   "question": "Which role can manage grants globally (MANAGE GRANTS) and inherits USERADMIN?",
+   "correct": "SECURITYADMIN",
+   "wrong": [
+    "SYSADMIN",
+    "ACCOUNTADMIN only",
+    "PUBLIC"
+   ],
+   "explanation": "SECURITYADMIN has MANAGE GRANTS and is the parent of USERADMIN.",
+   "docs": [
+    {
+     "title": "Access control overview",
+     "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview"
+    },
+    {
+     "title": "Access control considerations",
+     "url": "https://docs.snowflake.com/en/user-guide/security-access-control-considerations"
+    }
+   ],
+   "id": 35,
+   "domainName": "Account Management & Data Governance"
+  },
+  {
+   "domain": 2,
+   "question": "Which role encapsulates SYSADMIN and SECURITYADMIN and should be used sparingly?",
+   "correct": "ACCOUNTADMIN",
+   "wrong": [
+    "PUBLIC",
+    "ORGADMIN",
+    "USERADMIN"
+   ],
+   "explanation": "ACCOUNTADMIN is the top-level account role; limit its use and assign it to few users.",
+   "docs": [
+    {
+     "title": "Access control overview",
+     "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview"
+    },
+    {
+     "title": "Access control considerations",
+     "url": "https://docs.snowflake.com/en/user-guide/security-access-control-considerations"
+    }
+   ],
+   "id": 36,
+   "domainName": "Account Management & Data Governance"
+  },
+  {
+   "domain": 2,
+   "question": "What is true about the PUBLIC role?",
+   "correct": "It is automatically granted to every user and role",
+   "wrong": [
+    "It can only be granted by ORGADMIN",
+    "It has all account privileges",
+    "It is only available in Business Critical"
+   ],
+   "explanation": "Objects owned by or granted to PUBLIC are available to everyone.",
+   "docs": [
+    {
+     "title": "Access control overview",
+     "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview"
+    }
+   ],
+   "id": 37,
+   "domainName": "Account Management & Data Governance"
+  },
+  {
+   "domain": 2,
+   "question": "What does a managed access schema change?",
+   "correct": "Only the schema owner (or a role with MANAGE GRANTS) can grant privileges on objects in it",
+   "wrong": [
+    "Object owners can no longer query their objects",
+    "The schema becomes read-only",
+    "Time Travel is disabled in the schema"
+   ],
+   "explanation": "In managed access schemas, privilege grants are centralized instead of being controlled by each object owner.",
+   "docs": [
+    {
+     "title": "Access control privileges",
+     "url": "https://docs.snowflake.com/en/user-guide/security-access-control-privileges"
+    }
+   ],
+   "id": 38,
+   "domainName": "Account Management & Data Governance"
+  },
+  {
+   "domain": 2,
+   "question": "What is the purpose of future grants?",
+   "correct": "Automatically grant privileges on objects created later in a schema or database",
+   "wrong": [
+    "Schedule a grant to expire in the future",
+    "Grant privileges to future users",
+    "Delay Time Travel retention"
+   ],
+   "explanation": "Future grants apply privileges to objects as they are created.",
+   "docs": [
+    {
+     "title": "Access control privileges",
+     "url": "https://docs.snowflake.com/en/user-guide/security-access-control-privileges"
+    }
+   ],
+   "id": 39,
+   "domainName": "Account Management & Data Governance"
+  },
+  {
+   "domain": 2,
+   "question": "How does role inheritance work?",
+   "correct": "A role granted to another role passes its privileges to the parent role",
+   "wrong": [
+    "Child roles inherit parent privileges",
+    "Roles never inherit privileges",
+    "Only SYSADMIN can inherit"
+   ],
+   "explanation": "Privileges flow up the hierarchy: the parent role gets the privileges of the roles granted to it.",
+   "docs": [
+    {
+     "title": "Access control overview",
+     "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview"
+    }
+   ],
+   "id": 40,
+   "domainName": "Account Management & Data Governance"
+  },
+  {
+   "domain": 2,
+   "question": "What does multi-factor authentication (MFA) add to Snowflake sign-in?",
+   "correct": "A second verification factor in addition to the password",
+   "wrong": [
+    "IP allow lists",
+    "Encryption of query results",
+    "Automatic role switching"
+   ],
+   "explanation": "MFA requires an additional verification factor such as an authenticator app or passkey.",
+   "docs": [
+    {
+     "title": "Multi-factor authentication",
+     "url": "https://docs.snowflake.com/en/user-guide/security-mfa"
+    }
+   ],
+   "id": 41,
+   "domainName": "Account Management & Data Governance"
+  },
+  {
+   "domain": 2,
+   "question": "What does SCIM support in Snowflake?",
+   "correct": "Automated user and role provisioning from an identity provider",
+   "wrong": [
+    "Network traffic encryption",
+    "Bulk data loading",
+    "Replication between accounts"
+   ],
+   "explanation": "SCIM lets an IdP create, update and deactivate users and groups in Snowflake.",
+   "docs": [
+    {
+     "title": "SCIM",
+     "url": "https://docs.snowflake.com/en/user-guide/scim"
+    }
+   ],
+   "id": 42,
+   "domainName": "Account Management & Data Governance"
+  },
+  {
+   "domain": 2,
+   "question": "What does a network policy do?",
+   "correct": "Allows or blocks access based on IP addresses",
+   "wrong": [
+    "Restricts which roles can create warehouses",
+    "Encrypts connections",
+    "Controls data sharing"
+   ],
+   "explanation": "Network policies define allowed and blocked IP lists, applicable at account, user or integration level.",
+   "docs": [
+    {
+     "title": "Network policies",
+     "url": "https://docs.snowflake.com/en/user-guide/network-policies"
+    }
+   ],
+   "id": 43,
+   "domainName": "Account Management & Data Governance"
+  },
+  {
+   "domain": 2,
+   "question": "What does Tri-Secret Secure provide?",
+   "correct": "A composite key combining a Snowflake-maintained key with a customer-managed key",
+   "wrong": [
+    "Three copies of data in three regions",
+    "Triple replication of Fail-safe",
+    "Three-factor authentication"
+   ],
+   "explanation": "It lets customers control access to their data via their own key, in Business Critical edition and above.",
+   "docs": [
+    {
+     "title": "End-to-end encryption",
+     "url": "https://docs.snowflake.com/en/user-guide/security-encryption-end-to-end"
+    },
+    {
+     "title": "Snowflake editions",
+     "url": "https://docs.snowflake.com/en/user-guide/intro-editions"
+    }
+   ],
+   "id": 44,
+   "domainName": "Account Management & Data Governance"
+  },
+  {
+   "domain": 2,
+   "question": "What does dynamic data masking do?",
+   "correct": "Applies a masking policy to a column so the values returned depend on the querying role",
+   "wrong": [
+    "Permanently overwrites the column data",
+    "Encrypts a table at rest",
+    "Hides tables from SHOW commands"
+   ],
+   "explanation": "Masking policies are evaluated at query time; underlying data is unchanged.",
+   "docs": [
+    {
+     "title": "Dynamic data masking",
+     "url": "https://docs.snowflake.com/en/user-guide/security-column-ddm-intro"
+    }
+   ],
+   "id": 45,
+   "domainName": "Account Management & Data Governance"
+  },
+  {
+   "domain": 2,
+   "question": "What does a row access policy control?",
+   "correct": "Which rows are returned to a query based on conditions such as the current role",
+   "wrong": [
+    "Which columns are visible",
+    "Which warehouses a role can use",
+    "How many rows can be loaded"
+   ],
+   "explanation": "Row access policies filter rows at query time.",
+   "docs": [
+    {
+     "title": "Row access policies",
+     "url": "https://docs.snowflake.com/en/user-guide/security-row-intro"
+    }
+   ],
+   "id": 46,
+   "domainName": "Account Management & Data Governance"
+  },
+  {
+   "domain": 2,
+   "question": "What are Snowflake object tags?",
+   "correct": "Key-value metadata attached to objects, useful for classification and governance",
+   "wrong": [
+    "Network labels for IP ranges",
+    "Automatic backup markers",
+    "SQL comments stored in Fail-safe"
+   ],
+   "explanation": "Tags can classify data and be used with tag-based masking.",
+   "docs": [
+    {
+     "title": "Object tagging",
+     "url": "https://docs.snowflake.com/en/user-guide/object-tagging"
+    }
+   ],
+   "id": 47,
+   "domainName": "Account Management & Data Governance"
+  },
+  {
+   "domain": 2,
+   "question": "What is the default Time Travel retention period for permanent objects?",
+   "correct": "1 day",
+   "wrong": [
+    "0 days",
+    "7 days",
+    "90 days"
+   ],
+   "explanation": "The default is 1 day; Enterprise and above may extend up to 90 days.",
+   "docs": [
+    {
+     "title": "Time Travel",
+     "url": "https://docs.snowflake.com/en/user-guide/data-time-travel"
+    }
+   ],
+   "id": 48,
+   "domainName": "Account Management & Data Governance"
+  },
+  {
+   "domain": 2,
+   "question": "What is Fail-safe?",
+   "correct": "A 7-day, non-configurable recovery period after Time Travel, accessible only by Snowflake",
+   "wrong": [
+    "A user-controlled 90-day backup",
+    "A feature to clone databases",
+    "A replication feature"
+   ],
+   "explanation": "Fail-safe is for disaster recovery by Snowflake support and applies to permanent tables.",
+   "docs": [
+    {
+     "title": "Fail-safe",
+     "url": "https://docs.snowflake.com/en/user-guide/data-failsafe"
+    }
+   ],
+   "id": 49,
+   "domainName": "Account Management & Data Governance"
+  },
+  {
+   "domain": 2,
+   "question": "What is zero-copy cloning?",
+   "correct": "Creating a clone that initially shares the same underlying storage as the source",
+   "wrong": [
+    "Duplicating all data immediately",
+    "Exporting data to a stage",
+    "Copying only metadata with no data access"
+   ],
+   "explanation": "Clones reference existing micro-partitions; storage is added only as data diverges.",
+   "docs": [
+    {
+     "title": "Cloning",
+     "url": "https://docs.snowflake.com/en/user-guide/object-clone"
+    }
+   ],
+   "id": 50,
+   "domainName": "Account Management & Data Governance"
+  },
+  {
+   "domain": 2,
+   "question": "How does the ACCOUNT_USAGE schema differ from INFORMATION_SCHEMA?",
+   "correct": "ACCOUNT_USAGE has some latency but longer retention (up to 365 days)",
+   "wrong": [
+    "It is real-time with short retention",
+    "It only contains warehouse metadata",
+    "It is only available in Standard edition"
+   ],
+   "explanation": "SNOWFLAKE.ACCOUNT_USAGE views have latency and long retention; INFORMATION_SCHEMA is current with shorter history.",
+   "docs": [
+    {
+     "title": "Account Usage / Activity",
+     "url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity"
+    }
+   ],
+   "id": 51,
+   "domainName": "Account Management & Data Governance"
+  },
+  {
+   "domain": 3,
+   "question": "Which method uses a user-provided virtual warehouse to load staged files in batches?",
+   "correct": "COPY INTO <table>",
+   "wrong": [
+    "Snowpipe",
+    "Snowpipe Streaming",
+    "Directory tables"
+   ],
+   "explanation": "Bulk loading with COPY INTO runs on a virtual warehouse; Snowpipe uses serverless compute.",
+   "docs": [
+    {
+     "title": "Bulk loading",
+     "url": "https://docs.snowflake.com/en/user-guide/data-load-bulk"
+    },
+    {
+     "title": "Data loading overview",
+     "url": "https://docs.snowflake.com/en/user-guide/data-load-overview"
+    }
+   ],
+   "id": 52,
+   "domainName": "Data Loading, Unloading & Connectivity"
+  },
+  {
+   "domain": 3,
+   "question": "What compute does Snowpipe use?",
+   "correct": "Serverless, Snowflake-managed compute",
+   "wrong": [
+    "A user-provided warehouse",
+    "The cloud services layer only",
+    "Client-side compute"
+   ],
+   "explanation": "Snowpipe loads continuously using serverless resources and is billed per usage.",
+   "docs": [
+    {
+     "title": "Snowpipe",
+     "url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro"
+    }
+   ],
+   "id": 53,
+   "domainName": "Data Loading, Unloading & Connectivity"
+  },
+  {
+   "domain": 3,
+   "question": "What is Snowpipe Streaming designed for?",
+   "correct": "Low-latency row-level ingestion without staging files",
+   "wrong": [
+    "Bulk loading of large files",
+    "Unloading data to cloud storage",
+    "Copying data between accounts"
+   ],
+   "explanation": "Snowpipe Streaming writes rows directly to tables with very low latency.",
+   "docs": [
+    {
+     "title": "Snowpipe Streaming",
+     "url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-streaming-overview"
+    }
+   ],
+   "id": 54,
+   "domainName": "Data Loading, Unloading & Connectivity"
+  },
+  {
+   "domain": 3,
+   "question": "Which are internal stage types in Snowflake?",
+   "correct": "User, table and named internal stages",
+   "wrong": [
+    "User, external and warehouse stages",
+    "Table, schema and database stages",
+    "Named, shared and reader stages"
+   ],
+   "explanation": "Each user and table gets an implicit stage; named stages are created explicitly.",
+   "docs": [
+    {
+     "title": "Create stage",
+     "url": "https://docs.snowflake.com/en/user-guide/data-load-local-file-system-create-stage"
+    },
+    {
+     "title": "Stage considerations",
+     "url": "https://docs.snowflake.com/en/user-guide/data-load-considerations-stage"
+    }
+   ],
+   "id": 55,
+   "domainName": "Data Loading, Unloading & Connectivity"
+  },
+  {
+   "domain": 3,
+   "question": "How do you reference a user stage in SQL?",
+   "correct": "@~",
+   "wrong": [
+    "@%",
+    "@@",
+    "$stage"
+   ],
+   "explanation": "@~ refers to the user stage, @% to a table stage.",
+   "docs": [
+    {
+     "title": "Create stage",
+     "url": "https://docs.snowflake.com/en/user-guide/data-load-local-file-system-create-stage"
+    }
+   ],
+   "id": 56,
+   "domainName": "Data Loading, Unloading & Connectivity"
+  },
+  {
+   "domain": 3,
+   "question": "What does the PUT command do?",
+   "correct": "Uploads local files to an internal stage",
+   "wrong": [
+    "Downloads files from a stage",
+    "Loads a stage into a table",
+    "Unloads a table to a stage"
+   ],
+   "explanation": "PUT is run from a client like SnowSQL to upload; GET downloads files.",
+   "docs": [
+    {
+     "title": "Create stage",
+     "url": "https://docs.snowflake.com/en/user-guide/data-load-local-file-system-create-stage"
+    },
+    {
+     "title": "Bulk loading",
+     "url": "https://docs.snowflake.com/en/user-guide/data-load-bulk"
+    }
+   ],
+   "id": 57,
+   "domainName": "Data Loading, Unloading & Connectivity"
+  },
+  {
+   "domain": 3,
+   "question": "What compressed file size does Snowflake recommend for bulk loading?",
+   "correct": "About 100-250 MB",
+   "wrong": [
+    "1-10 MB",
+    "1-5 GB",
+    "Exactly 16 MB"
+   ],
+   "explanation": "Files of 100-250 MB compressed let loads parallelize efficiently.",
+   "docs": [
+    {
+     "title": "Preparing files",
+     "url": "https://docs.snowflake.com/en/user-guide/data-load-prepare"
+    }
+   ],
+   "id": 58,
+   "domainName": "Data Loading, Unloading & Connectivity"
+  },
+  {
+   "domain": 3,
+   "question": "For how long does COPY INTO <table> remember which files were loaded?",
+   "correct": "64 days",
+   "wrong": [
+    "24 hours",
+    "7 days",
+    "365 days"
+   ],
+   "explanation": "Load metadata is kept for 64 days, preventing duplicate loads of the same file during this window.",
+   "docs": [
+    {
+     "title": "COPY INTO <table>",
+     "url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table"
+    },
+    {
+     "title": "Bulk loading",
+     "url": "https://docs.snowflake.com/en/user-guide/data-load-bulk"
+    }
+   ],
+   "id": 59,
+   "domainName": "Data Loading, Unloading & Connectivity"
+  },
+  {
+   "domain": 3,
+   "question": "What is the default ON_ERROR behavior of COPY INTO <table> for bulk loading?",
+   "correct": "ABORT_STATEMENT",
+   "wrong": [
+    "CONTINUE",
+    "SKIP_FILE",
+    "SKIP_FILE_10"
+   ],
+   "explanation": "By default a bulk COPY aborts when it finds an error in a file.",
+   "docs": [
+    {
+     "title": "COPY INTO <table>",
+     "url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table"
+    }
+   ],
+   "id": 60,
+   "domainName": "Data Loading, Unloading & Connectivity"
+  },
+  {
+   "domain": 3,
+   "question": "What does VALIDATION_MODE do in COPY INTO <table>?",
+   "correct": "Validates the staged files and returns errors without loading data",
+   "wrong": [
+    "Loads data twice",
+    "Forces reload of files",
+    "Compresses the staged files"
+   ],
+   "explanation": "VALIDATION_MODE checks the files without loading data.",
+   "docs": [
+    {
+     "title": "COPY INTO <table>",
+     "url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table"
+    }
+   ],
+   "id": 61,
+   "domainName": "Data Loading, Unloading & Connectivity"
+  },
+  {
+   "domain": 3,
+   "question": "When would you use the FORCE copy option?",
+   "correct": "To load files again even if they were already loaded",
+   "wrong": [
+    "To abort a load on error",
+    "To purge the stage",
+    "To load only new files"
+   ],
+   "explanation": "FORCE=TRUE ignores load metadata and reloads files.",
+   "docs": [
+    {
+     "title": "COPY INTO <table>",
+     "url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table"
+    }
+   ],
+   "id": 62,
+   "domainName": "Data Loading, Unloading & Connectivity"
+  },
+  {
+   "domain": 3,
+   "question": "Which of these can you do while loading data using COPY INTO <table>?",
+   "correct": "Reorder, omit or cast columns using a SELECT query on the staged files",
+   "wrong": [
+    "Join two tables",
+    "Create indexes",
+    "Update existing rows"
+   ],
+   "explanation": "COPY transformations support column reordering, casts and other simple transformations.",
+   "docs": [
+    {
+     "title": "Transforming data during a load",
+     "url": "https://docs.snowflake.com/en/user-guide/data-load-transform"
+    }
+   ],
+   "id": 63,
+   "domainName": "Data Loading, Unloading & Connectivity"
+  },
+  {
+   "domain": 3,
+   "question": "Which command unloads data from a table to a stage or cloud location?",
+   "correct": "COPY INTO <location>",
+   "wrong": [
+    "PUT",
+    "INSERT OVERWRITE",
+    "SELECT INTO"
+   ],
+   "explanation": "COPY INTO <location> writes query results or table data to files.",
+   "docs": [
+    {
+     "title": "Unloading overview",
+     "url": "https://docs.snowflake.com/en/user-guide/data-unload-overview"
+    }
+   ],
+   "id": 64,
+   "domainName": "Data Loading, Unloading & Connectivity"
+  },
+  {
+   "domain": 3,
+   "question": "By default, how does COPY INTO <location> write output?",
+   "correct": "Into multiple files in parallel",
+   "wrong": [
+    "Into a single file",
+    "Into one file per row",
+    "Directly into another table"
+   ],
+   "explanation": "Use SINGLE=TRUE to produce a single file.",
+   "docs": [
+    {
+     "title": "Unloading overview",
+     "url": "https://docs.snowflake.com/en/user-guide/data-unload-overview"
+    },
+    {
+     "title": "Unloading considerations",
+     "url": "https://docs.snowflake.com/en/user-guide/data-unload-considerations"
+    }
+   ],
+   "id": 65,
+   "domainName": "Data Loading, Unloading & Connectivity"
+  },
+  {
+   "domain": 3,
+   "question": "Which function converts a nested array into rows?",
+   "correct": "FLATTEN",
+   "wrong": [
+    "PARSE_JSON",
+    "OBJECT_CONSTRUCT",
+    "SPLIT_PART"
+   ],
+   "explanation": "FLATTEN is used with LATERAL to explode arrays or objects.",
+   "docs": [
+    {
+     "title": "Querying semi-structured data",
+     "url": "https://docs.snowflake.com/en/user-guide/querying-semistructured"
+    }
+   ],
+   "id": 66,
+   "domainName": "Data Loading, Unloading & Connectivity"
+  },
+  {
+   "domain": 3,
+   "question": "How do you access a nested JSON field in a VARIANT column?",
+   "correct": "With colon and dot notation, such as col:address.city",
+   "wrong": [
+    "With square brackets only",
+    "With the -> operator",
+    "It cannot be queried without flattening"
+   ],
+   "explanation": "Path notation lets you traverse JSON elements.",
+   "docs": [
+    {
+     "title": "Querying semi-structured data",
+     "url": "https://docs.snowflake.com/en/user-guide/querying-semistructured"
+    },
+    {
+     "title": "Semi-structured data",
+     "url": "https://docs.snowflake.com/en/user-guide/semistructured-intro"
+    }
+   ],
+   "id": 67,
+   "domainName": "Data Loading, Unloading & Connectivity"
+  },
+  {
+   "domain": 3,
+   "question": "Which feature catalogs files in a stage so you can query metadata about unstructured data?",
+   "correct": "Directory table",
+   "wrong": [
+    "Materialized view",
+    "Dynamic table",
+    "Row access policy"
+   ],
+   "explanation": "Directory tables store file-level metadata for a stage.",
+   "docs": [
+    {
+     "title": "Unstructured data",
+     "url": "https://docs.snowflake.com/en/user-guide/unstructured-intro"
+    }
+   ],
+   "id": 68,
+   "domainName": "Data Loading, Unloading & Connectivity"
+  },
+  {
+   "domain": 3,
+   "question": "Which standard drivers can applications use to connect to Snowflake?",
+   "correct": "JDBC and ODBC, plus language drivers like Python and Node.js",
+   "wrong": [
+    "Only SnowSQL",
+    "Only Snowsight",
+    "Only REST over unencrypted HTTP"
+   ],
+   "explanation": "Snowflake provides drivers and connectors for many languages.",
+   "docs": [
+    {
+     "title": "Connecting to Snowflake",
+     "url": "https://docs.snowflake.com/en/user-guide/connecting"
+    },
+    {
+     "title": "Drivers",
+     "url": "https://docs.snowflake.com/en/developer-guide/drivers"
+    }
+   ],
+   "id": 69,
+   "domainName": "Data Loading, Unloading & Connectivity"
+  },
+  {
+   "domain": 4,
+   "question": "How long are persisted query results available for reuse by default?",
+   "correct": "24 hours",
+   "wrong": [
+    "1 hour",
+    "7 days",
+    "Until the warehouse suspends"
+   ],
+   "explanation": "The result cache keeps results 24 hours, extendable each time reused up to 31 days.",
+   "docs": [
+    {
+     "title": "Using persisted query results",
+     "url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results"
+    }
+   ],
+   "id": 70,
+   "domainName": "Performance Optimization, Querying & Transformation"
+  },
+  {
+   "domain": 4,
+   "question": "When can Snowflake reuse a cached query result?",
+   "correct": "The same query is run again and the underlying data has not changed",
+   "wrong": [
+    "Any query on the same table",
+    "Only when run by ACCOUNTADMIN",
+    "Only while the warehouse is running"
+   ],
+   "explanation": "Reuse requires an identical query and unchanged data (with appropriate privileges).",
+   "docs": [
+    {
+     "title": "Using persisted query results",
+     "url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results"
+    }
+   ],
+   "id": 71,
+   "domainName": "Performance Optimization, Querying & Transformation"
+  },
+  {
+   "domain": 4,
+   "question": "What happens to the local disk cache of a warehouse when it suspends?",
+   "correct": "It is cleared",
+   "wrong": [
+    "It is saved to cloud storage",
+    "It is moved to another warehouse",
+    "Nothing"
+   ],
+   "explanation": "The data cache lives on SSD of the running nodes and is lost on suspension.",
+   "docs": [
+    {
+     "title": "Using persisted query results",
+     "url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results"
+    },
+    {
+     "title": "Virtual warehouses overview",
+     "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview"
+    }
+   ],
+   "id": 72,
+   "domainName": "Performance Optimization, Querying & Transformation"
+  },
+  {
+   "domain": 4,
+   "question": "Which queries can often be answered from metadata without using a warehouse?",
+   "correct": "COUNT(*), MIN and MAX on a whole table",
+   "wrong": [
+    "Complex joins",
+    "Queries with window functions",
+    "Queries that filter on VARIANT"
+   ],
+   "explanation": "Snowflake keeps statistics per micro-partition in cloud services.",
+   "docs": [
+    {
+     "title": "Using persisted query results",
+     "url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results"
+    }
+   ],
+   "id": 73,
+   "domainName": "Performance Optimization, Querying & Transformation"
+  },
+  {
+   "domain": 4,
+   "question": "In Query Profile, large 'bytes spilled to remote storage' indicates what?",
+   "correct": "The warehouse is too small for the query's memory needs",
+   "wrong": [
+    "The result cache is being used",
+    "Too many clusters",
+    "Clustering is optimal"
+   ],
+   "explanation": "Spilling means intermediate data did not fit in memory; scaling up may help.",
+   "docs": [
+    {
+     "title": "Query Profile",
+     "url": "https://docs.snowflake.com/en/user-guide/ui-query-profile"
+    },
+    {
+     "title": "Exploring query performance",
+     "url": "https://docs.snowflake.com/en/user-guide/performance-query-exploring"
+    }
+   ],
+   "id": 74,
+   "domainName": "Performance Optimization, Querying & Transformation"
+  },
+  {
+   "domain": 4,
+   "question": "In Query Profile, what does a ratio of partitions scanned close to partitions total suggest?",
+   "correct": "Poor pruning",
+   "wrong": [
+    "Excellent pruning",
+    "Result cache hit",
+    "Query acceleration in use"
+   ],
+   "explanation": "Scanning most micro-partitions means filters didn't prune effectively.",
+   "docs": [
+    {
+     "title": "Query Profile",
+     "url": "https://docs.snowflake.com/en/user-guide/ui-query-profile"
+    },
+    {
+     "title": "Micro-partitions and clustering",
+     "url": "https://docs.snowflake.com/en/user-guide/tables-micro-partitions"
+    }
+   ],
+   "id": 75,
+   "domainName": "Performance Optimization, Querying & Transformation"
+  },
+  {
+   "domain": 4,
+   "question": "Queries are waiting in the queue during busy periods. Which option best reduces queueing?",
+   "correct": "Multi-cluster warehouse",
+   "wrong": [
+    "Clustering keys",
+    "Search optimization",
+    "Longer Time Travel"
+   ],
+   "explanation": "Additional clusters absorb concurrency.",
+   "docs": [
+    {
+     "title": "Multi-cluster warehouses",
+     "url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster"
+    },
+    {
+     "title": "Exploring query performance",
+     "url": "https://docs.snowflake.com/en/user-guide/performance-query-exploring"
+    }
+   ],
+   "id": 76,
+   "domainName": "Performance Optimization, Querying & Transformation"
+  },
+  {
+   "domain": 4,
+   "question": "When is a clustering key most useful?",
+   "correct": "On very large tables with queries that filter on specific columns",
+   "wrong": [
+    "On tiny tables",
+    "On every table by default",
+    "For temporary tables only"
+   ],
+   "explanation": "Clustering improves pruning on large tables.",
+   "docs": [
+    {
+     "title": "Clustering keys",
+     "url": "https://docs.snowflake.com/en/user-guide/tables-clustering-keys"
+    }
+   ],
+   "id": 77,
+   "domainName": "Performance Optimization, Querying & Transformation"
+  },
+  {
+   "domain": 4,
+   "question": "Which function returns clustering quality information for a table?",
+   "correct": "SYSTEM$CLUSTERING_INFORMATION",
+   "wrong": [
+    "SHOW CLUSTERS",
+    "GET_DDL",
+    "SYSTEM$PIPE_STATUS"
+   ],
+   "explanation": "It returns clustering depth and overlap statistics.",
+   "docs": [
+    {
+     "title": "SYSTEM$CLUSTERING_INFORMATION",
+     "url": "https://docs.snowflake.com/en/sql-reference/functions/system_clustering_information"
+    }
+   ],
+   "id": 78,
+   "domainName": "Performance Optimization, Querying & Transformation"
+  },
+  {
+   "domain": 4,
+   "question": "How is Automatic Clustering performed?",
+   "correct": "By Snowflake using serverless compute in the background",
+   "wrong": [
+    "Manually using a warehouse",
+    "By client drivers",
+    "Only during loads"
+   ],
+   "explanation": "It reclusters tables automatically and is billed as serverless credits.",
+   "docs": [
+    {
+     "title": "Clustering keys",
+     "url": "https://docs.snowflake.com/en/user-guide/tables-clustering-keys"
+    }
+   ],
+   "id": 79,
+   "domainName": "Performance Optimization, Querying & Transformation"
+  },
+  {
+   "domain": 4,
+   "question": "Which service best speeds up selective point lookup queries on large tables?",
+   "correct": "Search optimization service",
+   "wrong": [
+    "Query acceleration service",
+    "Resource monitors",
+    "Fail-safe"
+   ],
+   "explanation": "Search optimization builds a persistent structure to find rows fast.",
+   "docs": [
+    {
+     "title": "Search optimization service",
+     "url": "https://docs.snowflake.com/en/user-guide/search-optimization-service"
+    }
+   ],
+   "id": 80,
+   "domainName": "Performance Optimization, Querying & Transformation"
+  },
+  {
+   "domain": 4,
+   "question": "What does the query acceleration service do?",
+   "correct": "Offloads parts of eligible large scans to serverless compute",
+   "wrong": [
+    "Caches results for 31 days",
+    "Creates indexes",
+    "Suspends warehouses faster"
+   ],
+   "explanation": "QAS adds serverless compute for outlier queries.",
+   "docs": [
+    {
+     "title": "Query acceleration service",
+     "url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service"
+    }
+   ],
+   "id": 81,
+   "domainName": "Performance Optimization, Querying & Transformation"
+  },
+  {
+   "domain": 4,
+   "question": "What does a stream do?",
+   "correct": "Records DML changes (inserts, updates, deletes) made to a table (change data capture)",
+   "wrong": [
+    "Streams files into a stage",
+    "Copies a table to another account",
+    "Runs scheduled SQL"
+   ],
+   "explanation": "A stream tracks change data from an offset.",
+   "docs": [
+    {
+     "title": "Streams",
+     "url": "https://docs.snowflake.com/en/user-guide/streams-intro"
+    }
+   ],
+   "id": 82,
+   "domainName": "Performance Optimization, Querying & Transformation"
+  },
+  {
+   "domain": 4,
+   "question": "What does a stream actually store?",
+   "correct": "An offset pointing to a position in the table's version history, not a copy of the data",
+   "wrong": [
+    "A full copy of the table",
+    "Only the latest row",
+    "Files in an external stage"
+   ],
+   "explanation": "Streams add no storage of their own beyond metadata and offset.",
+   "docs": [
+    {
+     "title": "Streams",
+     "url": "https://docs.snowflake.com/en/user-guide/streams-intro"
+    }
+   ],
+   "id": 83,
+   "domainName": "Performance Optimization, Querying & Transformation"
+  },
+  {
+   "domain": 4,
+   "question": "What can a task do?",
+   "correct": "Run SQL (or call a procedure) on a schedule or trigger, optionally as a DAG",
+   "wrong": [
+    "Capture table changes",
+    "Cache results",
+    "Replicate databases"
+   ],
+   "explanation": "Tasks automate SQL execution and can form dependency graphs.",
+   "docs": [
+    {
+     "title": "Tasks",
+     "url": "https://docs.snowflake.com/en/user-guide/tasks-intro"
+    }
+   ],
+   "id": 84,
+   "domainName": "Performance Optimization, Querying & Transformation"
+  },
+  {
+   "domain": 4,
+   "question": "What does the TARGET_LAG parameter of a dynamic table define?",
+   "correct": "How fresh the table's data should be relative to its base tables",
+   "wrong": [
+    "The size of the warehouse",
+    "The Time Travel period",
+    "The number of clusters"
+   ],
+   "explanation": "Dynamic tables are declarative and refresh to meet a target lag.",
+   "docs": [
+    {
+     "title": "Dynamic tables",
+     "url": "https://docs.snowflake.com/en/user-guide/dynamic-tables-about"
+    }
+   ],
+   "id": 85,
+   "domainName": "Performance Optimization, Querying & Transformation"
+  },
+  {
+   "domain": 4,
+   "question": "How does a stored procedure differ from a UDF?",
+   "correct": "A procedure is called with CALL and can run SQL statements; a UDF returns a value used in SQL expressions",
+   "wrong": [
+    "A UDF can create tables; a procedure cannot",
+    "Procedures cannot use Python",
+    "They are identical"
+   ],
+   "explanation": "UDFs are used in queries; procedures run logic and administrative operations.",
+   "docs": [
+    {
+     "title": "Stored procedures",
+     "url": "https://docs.snowflake.com/en/developer-guide/stored-procedure/stored-procedures-overview"
+    },
+    {
+     "title": "UDF overview",
+     "url": "https://docs.snowflake.com/en/developer-guide/udf/udf-overview"
+    }
+   ],
+   "id": 86,
+   "domainName": "Performance Optimization, Querying & Transformation"
+  },
+  {
+   "domain": 4,
+   "question": "By default, which rights does a stored procedure run with?",
+   "correct": "Owner's rights",
+   "wrong": [
+    "Caller's rights",
+    "ACCOUNTADMIN",
+    "No rights"
+   ],
+   "explanation": "Owner's rights is default; caller's rights must be specified.",
+   "docs": [
+    {
+     "title": "Stored procedures",
+     "url": "https://docs.snowflake.com/en/developer-guide/stored-procedure/stored-procedures-overview"
+    }
+   ],
+   "id": 87,
+   "domainName": "Performance Optimization, Querying & Transformation"
+  },
+  {
+   "domain": 4,
+   "question": "What does a user-defined table function (UDTF) return?",
+   "correct": "Zero or more rows (a table)",
+   "wrong": [
+    "A single scalar",
+    "A file",
+    "An error"
+   ],
+   "explanation": "UDTFs return tabular results.",
+   "docs": [
+    {
+     "title": "UDF overview",
+     "url": "https://docs.snowflake.com/en/developer-guide/udf/udf-overview"
+    }
+   ],
+   "id": 88,
+   "domainName": "Performance Optimization, Querying & Transformation"
+  },
+  {
+   "domain": 4,
+   "question": "When are materialized views a good fit?",
+   "correct": "Repeated queries over slowly changing data that need expensive aggregations",
+   "wrong": [
+    "Frequently updated small tables",
+    "One-off ad hoc queries",
+    "Tables without queries"
+   ],
+   "explanation": "MVs precompute results and are maintained automatically.",
+   "docs": [
+    {
+     "title": "Materialized views",
+     "url": "https://docs.snowflake.com/en/user-guide/views-materialized"
+    }
+   ],
+   "id": 89,
+   "domainName": "Performance Optimization, Querying & Transformation"
+  },
+  {
+   "domain": 4,
+   "question": "What is the cost of reusing a persisted query result?",
+   "correct": "No warehouse credits are consumed",
+   "wrong": [
+    "Credits equal to the original query",
+    "Half the credits",
+    "Storage credits"
+   ],
+   "explanation": "Result cache hits are served by cloud services without a warehouse.",
+   "docs": [
+    {
+     "title": "Using persisted query results",
+     "url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results"
+    }
+   ],
+   "id": 90,
+   "domainName": "Performance Optimization, Querying & Transformation"
+  },
+  {
+   "domain": 5,
+   "question": "What happens to data when it is shared using Snowflake secure data sharing?",
+   "correct": "No data is copied or moved; consumers query the provider's data in place",
+   "wrong": [
+    "A full copy is created for the consumer",
+    "Data is exported to cloud storage",
+    "Data is encrypted and emailed"
+   ],
+   "explanation": "Sharing uses metadata to give access to the provider's storage.",
+   "docs": [
+    {
+     "title": "Secure data sharing",
+     "url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro"
+    }
+   ],
+   "id": 91,
+   "domainName": "Data Collaboration"
+  },
+  {
+   "domain": 5,
+   "question": "How does a consumer use a share?",
+   "correct": "Creates a read-only database from the share",
+   "wrong": [
+    "Imports the share into an existing schema",
+    "Clones the share",
+    "Loads it with COPY INTO"
+   ],
+   "explanation": "The shared database is read-only for consumers.",
+   "docs": [
+    {
+     "title": "Getting started with sharing",
+     "url": "https://docs.snowflake.com/en/user-guide/data-sharing-gs"
+    }
+   ],
+   "id": 92,
+   "domainName": "Data Collaboration"
+  },
+  {
+   "domain": 5,
+   "question": "Who pays for compute when a consumer with their own account queries shared data?",
+   "correct": "The consumer",
+   "wrong": [
+    "The provider",
+    "Snowflake",
+    "Split equally"
+   ],
+   "explanation": "Consumers use their own warehouses and pay for that compute.",
+   "docs": [
+    {
+     "title": "Secure data sharing",
+     "url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro"
+    }
+   ],
+   "id": 93,
+   "domainName": "Data Collaboration"
+  },
+  {
+   "domain": 5,
+   "question": "What is a reader account?",
+   "correct": "A Snowflake account managed by the provider for consumers who do not have their own account",
+   "wrong": [
+    "An account with only SELECT on all data",
+    "A replica of the provider account",
+    "A free trial account"
+   ],
+   "explanation": "The provider creates and pays for compute in reader accounts.",
+   "docs": [
+    {
+     "title": "Reader accounts",
+     "url": "https://docs.snowflake.com/en/user-guide/data-sharing-reader-create"
+    }
+   ],
+   "id": 94,
+   "domainName": "Data Collaboration"
+  },
+  {
+   "domain": 5,
+   "question": "Which object can a provider add to a share?",
+   "correct": "A secure view",
+   "wrong": [
+    "A standard view",
+    "A temporary table",
+    "A stream on a standard view"
+   ],
+   "explanation": "Secure views (not standard views) can be shared.",
+   "docs": [
+    {
+     "title": "Sharing as a provider",
+     "url": "https://docs.snowflake.com/en/user-guide/data-sharing-provider"
+    }
+   ],
+   "id": 95,
+   "domainName": "Data Collaboration"
+  },
+  {
+   "domain": 5,
+   "question": "What is required to share data with an account in a different region or cloud?",
+   "correct": "Replicate the data to that region/cloud",
+   "wrong": [
+    "Nothing; share directly",
+    "Export CSV files",
+    "Use a reader account only"
+   ],
+   "explanation": "Cross-region sharing uses replication.",
+   "docs": [
+    {
+     "title": "Database replication",
+     "url": "https://docs.snowflake.com/en/user-guide/database-replication-intro"
+    },
+    {
+     "title": "Secure data sharing",
+     "url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro"
+    }
+   ],
+   "id": 96,
+   "domainName": "Data Collaboration"
+  },
+  {
+   "domain": 5,
+   "question": "What is the Snowflake Marketplace used for?",
+   "correct": "Discovering and accessing third-party data, apps and services via listings",
+   "wrong": [
+    "Buying warehouses",
+    "Provisioning accounts",
+    "Managing network policies"
+   ],
+   "explanation": "Listings offer free or paid data products.",
+   "docs": [
+    {
+     "title": "Data exchange",
+     "url": "https://docs.snowflake.com/en/user-guide/data-exchange"
+    }
+   ],
+   "id": 97,
+   "domainName": "Data Collaboration"
+  },
+  {
+   "domain": 5,
+   "question": "What is a private data exchange?",
+   "correct": "A private hub where invited members share and discover data",
+   "wrong": [
+    "A public marketplace listing",
+    "A network policy",
+    "A replication group"
+   ],
+   "explanation": "Exchanges let an organization control sharing with chosen members.",
+   "docs": [
+    {
+     "title": "Data exchange",
+     "url": "https://docs.snowflake.com/en/user-guide/data-exchange"
+    }
+   ],
+   "id": 98,
+   "domainName": "Data Collaboration"
+  },
+  {
+   "domain": 5,
+   "question": "Where does a Native App run?",
+   "correct": "In the consumer's account",
+   "wrong": [
+    "Only in the provider's account",
+    "On the client machine",
+    "In a reader account only"
+   ],
+   "explanation": "Native Apps run in the consumer account while protecting provider IP.",
+   "docs": [
+    {
+     "title": "Native Apps",
+     "url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about"
+    }
+   ],
+   "id": 99,
+   "domainName": "Data Collaboration"
+  },
+  {
+   "domain": 5,
+   "question": "What do consumers see when the provider updates shared data?",
+   "correct": "The changes immediately, as sharing is live",
+   "wrong": [
+    "Changes after a nightly copy",
+    "Nothing until reshared",
+    "Only after cloning"
+   ],
+   "explanation": "Because no copy is made, consumers always see current data.",
+   "docs": [
+    {
+     "title": "Secure data sharing",
+     "url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro"
+    }
+   ],
+   "id": 100,
+   "domainName": "Data Collaboration"
+  }
+ ]
+}</script>
+<script>
+const DATA=JSON.parse(document.getElementById('data').textContent);
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let S;
+function start(mode){
+  let qs=DATA.questions;
+  if(mode==='quick')qs=shuffle(qs).slice(0,20);else qs=shuffle(qs);
+  S={qs:qs.map(q=>({...q,opts:shuffle([q.correct,...q.wrong])})),i:0,ans:[],t0:Date.now(),limit:mode==='quick'?null:115*60,locked:false};
+  render();
+}
+function home(){
+  app.innerHTML=`<div class="card"><h1>SnowPro Core practice exam</h1>
+  <p>Simulated COF-C03 exam: 100 original practice questions, 4 options each, one correct answer. After every answer you see right away if it was correct; wrong answers show the Snowflake documentation to read.</p>
+  <table><tr><th>Domain</th><th>Questions</th></tr>${Object.entries(DATA.domains).map(([k,v])=>`<tr><td>${k}. ${esc(v)}</td><td>${DATA.questions.filter(q=>q.domain==k).length}</td></tr>`).join('')}</table>
+  <button class="p" onclick="start('full')">Start full exam (100 questions, 115 min)</button>
+  <button class="s" onclick="start('quick')">Quick 20-question quiz</button>
+  <p class="note">Practice questions written from the public Snowflake docs. They are not official exam questions, and the score is only a rough guide.</p></div>`;
+}
+function timeLeft(){if(!S.limit)return'';const r=Math.max(0,S.limit-(Date.now()-S.t0)/1000);return`${Math.floor(r/60)}:${String(Math.floor(r%60)).padStart(2,'0')} left`}
+function render(){
+  if(S.i>=S.qs.length)return summary();
+  const q=S.qs[S.i],a=S.ans[S.i];
+  const score=S.ans.filter(x=>x&&x.ok).length;
+  app.innerHTML=`<div class="card"><div class="top"><span>Question ${S.i+1} of ${S.qs.length}</span><span>Correct so far: ${score}</span><span id="tm">${timeLeft()}</span></div>
+  <div class="bar"><i style="width:${S.i/S.qs.length*100}%"></i></div>
+  <span class="tag">${esc(q.domainName)}</span><h2 style="margin-top:10px">${esc(q.question)}</h2>
+  ${q.opts.map((o,k)=>`<button class="opt" data-k="${k}" ${a?'disabled':''} onclick="pick(${k})">${'ABCD'[k]}. ${esc(o)}</button>`).join('')}
+  <div id="fb"></div></div>`;
+  if(a)reveal();
+}
+function pick(k){
+  const q=S.qs[S.i];if(S.ans[S.i])return;
+  S.ans[S.i]={k,ok:q.opts[k]===q.correct};reveal(true);
+}
+function reveal(){
+  const q=S.qs[S.i],a=S.ans[S.i];
+  document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.correct)b.classList.add('ok');else if(k===a.k)b.classList.add('bad')});
+  const links=q.docs.map(d=>`<li><a href="${d.url}" target="_blank" rel="noopener">${esc(d.title)}</a></li>`).join('');
+  const last=S.i===S.qs.length-1;
+  document.getElementById('fb').innerHTML=a.ok
+   ?`<div class="fb ok"><h3>Correct</h3>${esc(q.explanation)}</div>`
+   :`<div class="fb bad"><h3>Not correct. The right answer is ${'ABCD'[q.opts.indexOf(q.correct)]}: ${esc(q.correct)}</h3>${esc(q.explanation)}<br><b>Read in the Snowflake docs:</b><ul>${links}</ul></div>`;
+  document.getElementById('fb').insertAdjacentHTML('beforeend',`<button class="p" onclick="S.i++;render();scrollTo(0,0)">${last?'See results':'Next question'}</button>`);
+}
+function summary(){
+  const n=S.qs.length,ok=S.ans.filter(x=>x&&x.ok).length,pct=Math.round(ok/n*100);
+  const scaled=Math.round(ok/n*1000);
+  const doms=Object.entries(DATA.domains).map(([k,v])=>{const idx=S.qs.map((q,i)=>q.domain==k?i:-1).filter(i=>i>=0);const c=idx.filter(i=>S.ans[i]&&S.ans[i].ok).length;return{k,v,c,t:idx.length}}).filter(d=>d.t);
+  const wrong=S.qs.map((q,i)=>({q,i})).filter(x=>!(S.ans[x.i]&&S.ans[x.i].ok));
+  app.innerHTML=`<div class="card"><h1>Results</h1><div class="big ${scaled>=750?'pass':'fail'}">${ok} / ${n} (${pct}%)</div>
+  <p>Rough scaled estimate: ${scaled} / 1000. The real pass mark is 750, but the real exam scales scores differently, so treat this as a guide.</p>
+  <table><tr><th>Domain</th><th>Score</th></tr>${doms.map(d=>`<tr><td>${d.k}. ${esc(d.v)}</td><td>${d.c}/${d.t} (${Math.round(d.c/d.t*100)}%)</td></tr>`).join('')}</table>
+  <button class="p" onclick="start('full')">Retake full exam</button><button class="s" onclick="start('quick')">Quick quiz</button><button class="s" onclick="home()">Home</button></div>
+  <div class="card"><h2>Review: ${wrong.length} to study</h2>${wrong.length?wrong.map(({q,i})=>`<p><b>${esc(q.question)}</b><br>Answer: ${esc(q.correct)}<br><span class="note">${esc(q.explanation)}</span><br>${q.docs.map(d=>`<a href="${d.url}" target="_blank" rel="noopener">${esc(d.title)}</a>`).join(' · ')}</p>`).join(''):'<p>Everything correct. Nice work.</p>'}</div>`;
+  scrollTo(0,0);
+}
+setInterval(()=>{const t=document.getElementById('tm');if(t&&S&&S.limit){t.textContent=timeLeft();if(Date.now()-S.t0>S.limit*1000){S.i=S.qs.length;summary()}}},1000);
+home();
+</script></body></html>
