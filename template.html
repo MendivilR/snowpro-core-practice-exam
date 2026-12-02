@@ -57,20 +57,29 @@ const Store={db:null,
   }};
 let EMAIL=normEmail(ls.get('snowpro-email'));
 let S;
+// Exam blueprint: share of questions per domain (matches the official domain weights used by the first bank).
+const WEIGHTS={1:31,2:20,3:18,4:21,5:10};
+// Draw n questions at random from the whole pool (all banks), keeping the domain weights.
+function draw(n){
+  const keys=Object.keys(WEIGHTS),tot=keys.reduce((s,k)=>s+WEIGHTS[k],0);
+  const quota=Object.fromEntries(keys.map(k=>[k,Math.floor(n*WEIGHTS[k]/tot)]));
+  let left=n-keys.reduce((s,k)=>s+quota[k],0);
+  keys.map(k=>[k,n*WEIGHTS[k]/tot-quota[k]]).sort((a,b)=>b[1]-a[1]).forEach(([k])=>{if(left>0){quota[k]++;left--}});
+  return shuffle(keys.flatMap(k=>shuffle(DATA.questions.filter(q=>q.domain==k)).slice(0,quota[k])));
+}
 function start(mode){
-  let qs=DATA.questions;
-  if(mode==='quick')qs=shuffle(qs).slice(0,20);else qs=shuffle(qs);
+  const qs=draw(mode==='quick'?20:100);
   S={qs:qs.map(q=>({...q,opts:shuffle([q.correct,...q.wrong])})),i:0,ans:[],t0:Date.now(),limit:mode==='quick'?null:115*60,locked:false};
   render();
 }
 function home(){
   const ok=EMAIL_RE.test(EMAIL);
   app.innerHTML=`<div class="card"><h1>SnowPro Core practice exam</h1>
-  <p>Simulated COF-C03 exam: 100 original practice questions, 4 options each, one correct answer. After every answer you see right away if it was correct; wrong answers show the Snowflake documentation to read.</p>
+  <p>Simulated COF-C03 exam: each exam is drawn at random from a pool of ${DATA.questions.length} original practice questions (two banks), keeping the domain weights, 4 options each, one correct answer. After every answer you see right away if it was correct; wrong answers show the Snowflake documentation to read.</p>
   <label for="em"><b>Your email</b> <span class="note">(each attempt is saved under it so you can track progress)</span></label>
   <input id="em" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(EMAIL)}" oninput="setEmail(this.value)">
   <p class="note" id="where">${Store.shared?'Attempts are saved to this page\'s shared store and kept across devices.':'Attempts are saved in this browser only. They stay on this device and can be lost if you clear site data.'} The email is used only as a label for your results and is never sent anywhere else.</p>
-  <table><tr><th>Domain</th><th>Questions</th></tr>${Object.entries(DATA.domains).map(([k,v])=>`<tr><td>${k}. ${esc(v)}</td><td>${DATA.questions.filter(q=>q.domain==k).length}</td></tr>`).join('')}</table>
+  <table><tr><th>Domain</th><th>In each 100-question exam</th><th>In the pool</th></tr>${Object.entries(DATA.domains).map(([k,v])=>`<tr><td>${k}. ${esc(v)}</td><td>${WEIGHTS[k]}</td><td>${DATA.questions.filter(q=>q.domain==k).length}</td></tr>`).join('')}</table>
   <button class="p" id="b1" ${ok?'':'disabled'} onclick="start('full')">Start full exam (100 questions, 115 min)</button>
   <button class="s" id="b2" ${ok?'':'disabled'} onclick="start('quick')">Quick 20-question quiz</button>
   <button class="s" id="b3" ${ok?'':'disabled'} onclick="progress()">My progress</button>
